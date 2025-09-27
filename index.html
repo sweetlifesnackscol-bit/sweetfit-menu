@@ -1,0 +1,1111 @@
+import React, { useState } from 'react';
+import { Search, MapPin, Clock, Instagram, Heart, Leaf, Zap, Plus } from 'lucide-react';
+
+const SweetFitMenu = () => {
+  const [activeCategory, setActiveCategory] = useState('desayunosSalados');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [showAdditions, setShowAdditions] = useState(false);
+
+  const menuData = {
+    desayunosSalados: [
+      {
+        name: "Aguacate Sunrise",
+        description: "Tacos al mejor estilo de la casa en tortilla de maíz morado- maíz y zanahoria o maíz con espinaca y huevos al gusto con queso y ajonjolí. (2 unidades)",
+        price: "$20K",
+        image: "🌮",
+        tags: ["recomendado"]
+      },
+      {
+        name: "Huevos Rancheros",
+        description: "Huevos fritos en cama de sofrito de tomate y cebolla con queso y un toque de cilantro. Acompañados de pan de quinoa",
+        price: "$18K",
+        image: "🍳"
+      },
+      {
+        name: "Huevos Shakshuka",
+        description: "Huevos revueltos con tomate, cebolla, queso y chorizo artesanal de pollo o de cerdo. Acompañados de pan de quinoa",
+        price: "$18K",
+        image: "🍳"
+      },
+      {
+        name: "Waffles de Yuca con Huevos",
+        description: "Waffles de yuca (2 uni) con aguacate triturado encima y huevos al gusto. (Pericos - Revueltos o Fritos)",
+        price: "$18K",
+        image: "🧇"
+      },
+      {
+        name: "Power Croissant",
+        description: "Croissant de masa madre relleno de huevos (2uni) revueltos con queso y espinaca acompañado de finas tiras de aguacate hass",
+        price: "$25K",
+        image: "🥐"
+      },
+      {
+        name: "Huevos al Gusto",
+        description: "Huevos fritos - Pericos - Revueltos o Sweet Special (tomate - cebolla- espinaca y queso) acompañado de pan de quinoa",
+        price: "$22K",
+        image: "🍳"
+      },
+      {
+        name: "Canasta de Pan",
+        description: "Variedad de panes frescos; 1 croissant 3 quesos, 2 panes de quinoa tajado, mogolla de sagú con arequipe y 2 palitos de ajonjolí. Acompañada de mermelada y mantequilla",
+        price: "$8K",
+        image: "🥖"
+      },
+      {
+        name: "Canasta Amasijos",
+        description: "2 mini waffles de pandebono, 1 buñuelo horneado, 1 palito de queso, 1 empanada horneada a elección",
+        price: "$19K",
+        image: "🧺"
+      },
+      {
+        name: "Combo Equilibrio Perfecto",
+        description: "Mini bowl Dulce vida o Acai+ huevos al gusto (fritos- revueltos o pericos) + pan de quinoa + Bebida caliente Americano o Cacao en agua",
+        price: "$24K",
+        image: "🍽️",
+        tags: ["nuevo"]
+      }
+    ],
+    desayunosDulces: [
+      {
+        name: "Tostadas Francesas",
+        description: "Tostadas francesas en tajadas de Pan en harina de arroz remojado en una mezcla de leche, canela y vainilla acompañadas de fruta y salsa de marañón",
+        price: "$20K",
+        image: "🍞"
+      },
+      {
+        name: "Sabores de Otoño",
+        description: "Pancakes de ahuyama o de avena con arándanos acompañados de yogurt griego o yogurt de coco, banano, fresas, arándanos y una deliciosa granola",
+        price: "$20K",
+        image: "🥞"
+      },
+      {
+        name: "Miga Sweet",
+        description: "Bowl de amasijos saludables horneados y queso mozarella bajo en grasa cubierto del mejor cacao 100% artesanal en agua o leche",
+        price: "$20K",
+        image: "🍫"
+      },
+      {
+        name: "Waffles de Banano y Avena con Huevos",
+        description: "Dos (2) Waffles de avena y banano con yogurt griego o de coco con fresas y arándanos con huevos al gusto.(Pericos - Revueltos o Fritos)",
+        price: "$25K",
+        image: "🧇"
+      },
+      {
+        name: "Combo Uala",
+        description: "Bowl Dulce vida o Acai+ buñuelo/ 1 palito de queso + Bebida caliente corta Americano o Cacao en agua",
+        price: "$21.5K",
+        image: "🥣"
+      }
+    ],
+    bowls: [
+      {
+        name: "Bowl Dulce Vida",
+        description: "Bowl de frutas banano-fresas y arándanos sobre una cama de yogurt griego o yogurt vegetal de coco acompañado de una deliciosa granola keto",
+        price: "$20K",
+        image: "🍓",
+        tags: ["recomendado"]
+      },
+      {
+        name: "Bowl Sweet Power",
+        description: "Bowl de frutas banano- fresas y arándanos sobre una cama de yogurt griego o yogurt vegetal de coco acompañado de una deliciosa granola keto. Escoge un súper alimento Pink- Blue- adapta Gup- Matcha",
+        price: "$21.5K",
+        image: "🫐"
+      },
+      {
+        name: "Bowl de Acai Sweet",
+        description: "Bowl de Acai endulzado con stevia con semillas de chía, acompañado de frutas (banano-fresa-arándanos) y granola de temporada horneada en aceite de coco",
+        price: "$25K",
+        image: "🍇",
+        tags: ["vegano"]
+      }
+    ],
+    menuInfantil: [
+      {
+        name: "Mini Waffles con Huevo",
+        description: "Un (1) Waffle de avena y banano con yogurt griego o de coco con fresas y arándanos o waffle de yuca con aguacate con huevos al gusto.(Pericos - Revueltos o Fritos)",
+        price: "$18K",
+        image: "🧇"
+      },
+      {
+        name: "Pancakes de Nutella sin Azúcar",
+        description: "Pancakes de avena con arándanos acompañados con crema de avellanas, banano, fresas, arándanos y una deliciosa granola",
+        price: "$17K",
+        image: "🥞"
+      },
+      {
+        name: "Migaito Milito",
+        description: "Bowl de amasijos saludables horneados y queso mozarella bajo en grasa cubierto del mejor milo sugar free en leche",
+        price: "$20K",
+        image: "🥛"
+      },
+      {
+        name: "Bowl Sweet Kids",
+        description: "Bowl de frutas banano- fresas y arándanos sobre una cama de yogurt griego o yogurt vegetal de coco acompañado de una deliciosa granola keto",
+        price: "$12K",
+        image: "🍓"
+      },
+      {
+        name: "Sandwich de Huevo",
+        description: "Sandwich en Pan de arroz con huevos al gusto y queso",
+        price: "$17K",
+        image: "🥪"
+      },
+      {
+        name: "Panini Kids",
+        description: "Sandwich en Pan de harina de Arroz acompañado de verduras y queso. Pulled pork (cerdo marinado) o Pechuga de pavo. Acompañado de Papas a la francesa (no fritas) o Nachos de Maíz",
+        price: "$23K",
+        image: "🥪"
+      },
+      {
+        name: "Choripan Artesanal",
+        description: "Delicioso Chorizo artesanal de pechuga de pollo o cerdo y tocineta en pan de harina de arroz con queso y chimichurri de la casa. Acompañado de Nachos de Maíz",
+        price: "$23K",
+        image: "🌭"
+      },
+      {
+        name: "Nuggets de Pollo",
+        description: "Nuggets de pollo horneados acompañados de papas a la francesas o de waffles de yuca. Pídelos con o sin miel",
+        price: "$18K",
+        image: "🍗"
+      },
+      {
+        name: "Mini Hamburguesas de Pavo",
+        description: "2 mini hamburguesas carne 100% carne magra de Pavo en pan brief, vegetales frescos (tomate - cebolla morada - espinaca ) con salsa de cilantro de la casa. Acompañada de Papas a la francesa (no fritas)",
+        price: "$22K",
+        image: "🍔"
+      },
+      {
+        name: "Hot Dog Kids",
+        description: "Perro Caliente con salchicha alemana artesanal de carne de cerdo y queso con pan de harina de arroz con tocineta crunchy y nachos de almendra triturados servido con una deliciosa mostaza. Acompañado de Papas a la francesa (no fritas)",
+        price: "$22K",
+        image: "🌭"
+      }
+    ],
+    menuEspecialDiario: [
+      {
+        name: "Menú Especial Diario",
+        description: "Sopa/Crema o fruta picada +1 Proteína Animal o vegetal + 1 Acompañamiento + Ensalada + soda de frutas sin azúcar. Domicilio $1.100 *Precio varía dependiendo la proteína",
+        price: "Desde $21.9K*",
+        image: "🍽️",
+        note: "Precio varía dependiendo la proteína"
+      }
+    ],
+    platosFuertes: [
+      {
+        name: "Pizza Artesanal Integral",
+        description: "Pizza 100% artesanal con masa de Harina de trigo integral, queso mozarella bajo en grasa. 5 Sabores: Pollo champiñón - hawaiana- Tomate Champiñón - Tocineta Ciruela y Peperoni. Tamaño personal 4 porciones",
+        price: "Desde $16K",
+        image: "🍕"
+      },
+      {
+        name: "Hamburguesa de Pavo",
+        description: "Hamburguesa de carne 100% carne magra de Pavo con un esponjoso y delicioso Pan de Harina de Arroz, vegetales frescos (tomate - cebolla morada - espinaca ) con salsa de cilantro de la casa. Acompañada de Papas a la francesa (no fritas) o Nachos de Maíz",
+        price: "$26K",
+        image: "🍔"
+      },
+      {
+        name: "Hot Sweet Dog",
+        description: "Perro Caliente con salchicha alemana artesanal de carne de cerdo y queso con pan de harina de arroz con tocineta crunchy y nachos de almendra triturados servido con una deliciosa mostaza. Acompañado de Papas a la francesa (no fritas) o Nachos de Maíz",
+        price: "$22K",
+        image: "🌭"
+      },
+      {
+        name: "Hamburguesa Garbanzos",
+        description: "Proteína vegetal, garbanzos, remolacha y zanahoria con un esponjoso y delicioso Pan de Harina de Arroz, vegetales frescos (tomate - cebolla morada - espinaca ) con salsa de cilantro de la casa. Acompañada de Papas a la francesa (no fritas) o Nachos de Maíz",
+        price: "$26K",
+        image: "🍔",
+        tags: ["vegano"]
+      },
+      {
+        name: "Tostones Sweet",
+        description: "Toston de platano verde, con queso rayado, tocineta, salsa de chipotle y cilantro. Opciones de proteína: pollo desmechado- carne de cerdo marinada o carne o pechuga de pavo",
+        price: "$25K",
+        image: "🍌"
+      },
+      {
+        name: "Panini Sweet",
+        description: "Sandwich en Pan de harina de Arroz acompañado de verduras y queso. Pulled pork (cerdo marinado) o Pechuga de pavo. Acompañado de Papas a la francesa (no fritas) o Nachos de Maíz",
+        price: "$30K",
+        image: "🥪"
+      },
+      {
+        name: "Choripan Artesanal",
+        description: "Delicioso Chorizo artesanal de pechuga de pollo o cerdo y tocineta en pan de harina de arroz con queso y chimichurri de la casa. Acompañado de Nachos de Maíz",
+        price: "$23K",
+        image: "🌭"
+      },
+      {
+        name: "Fries Pulled Pork",
+        description: "Papas a la francesa hechas en Airfrayer sin una gota de aceite, acompañadas de pulled pork (cerdo desmechado y marinado), con queso mozarella bajo grasa, guacamole y salsa chipotle o Syracha",
+        price: "$25K",
+        image: "🍟"
+      },
+      {
+        name: "Lasaña de Zuchinni Keto de Pollo/Res",
+        description: "Lasagña de laminas de zuchinni (calabacín) con queso mozarella y parmesano. Acompañada de pan de la casa",
+        price: "$25K",
+        image: "🍝",
+        tags: ["nuevo"]
+      },
+      {
+        name: "Lasaña de Zuchinni Keto de Pavo Molido",
+        description: "Lasagña de laminas de zuchinni (calabacín) con queso mozarella y parmesano. Acompañada de pan de la casa",
+        price: "$32K",
+        image: "🍝"
+      },
+      {
+        name: "Aguacate Sunrise",
+        description: "2 Tacos rellenos de pulled pork (cerdo desmechado y marinado) con aguacate y queso. Pregunta por la disponibilidad de tortillas de maíz morado- maíz zanahoria o maíz espinaca",
+        price: "$25K",
+        image: "🌮"
+      }
+    ],
+    snacksSalados: [
+      {
+        name: "Empanadas Horneadas",
+        description: "Empanadas horneadas hecha con harina de trigo integral. Sabores; Pollo champiñones - Mexicana - Ranchera - Hawaiana - Queso bocadillo - Tocineta Vegetariana",
+        price: "$6K",
+        image: "🥟"
+      },
+      {
+        name: "Palito de Queso Horneado",
+        description: "Palitos de queso horneado con harina de trigo integral y queso paipa",
+        price: "$5K",
+        image: "🧀"
+      },
+      {
+        name: "Waffles de Yuca x 2 UND",
+        description: "Waffles 100% yuca acompañados con miel- mermelada y crema de marañón con canela",
+        price: "$12K",
+        image: "🧇"
+      },
+      {
+        name: "Croissant Masa Madre",
+        description: "Croissant de masa madre Sabores: 3 quesos (cheddar-gouda-mozarella) Lomo de cerdo ahumado y queso 100% mantequilla",
+        price: "$9K",
+        image: "🥐"
+      },
+      {
+        name: "Katchoris x 2 UND",
+        description: "Pastelitos rellenos de frijoles mong y especias indias acompañados de salsa",
+        price: "$15K",
+        image: "🥟"
+      },
+      {
+        name: "Torta de Almojábana",
+        description: "Torta esponjosa hecha con yogurt griego, queso mozarella bajo en grasa y bocadillo sin azúcar",
+        price: "$13K",
+        image: "🍰"
+      },
+      {
+        name: "Mini Pastel de Pollo",
+        description: "Hojaldre horneado relleno de 100% pechuga de pollo marinada",
+        price: "$5K",
+        image: "🥧"
+      },
+      {
+        name: "Mini Pastel de Carne",
+        description: "Hojaldre horneado relleno de 100% carne molida de res marinada",
+        price: "$5K",
+        image: "🥧"
+      }
+    ],
+    snacksDulces: [
+      {
+        name: "Rollo de Canela con Helado Soft",
+        description: "Rollo de canela esponjoso hecho con harina de Avena, canela y mantequilla acompañado de un helado soft",
+        price: "$19.5K",
+        image: "🍯"
+      },
+      {
+        name: "Galleta al Sartén",
+        description: "Masa de galleta 100% de harina de almendras endulzada con alulosa, acompañado de helado soft. Sabores:Chocolate melcohudo o vainilla con chocolate blanco y nueces",
+        price: "$10K",
+        image: "🍪"
+      },
+      {
+        name: "Galletas New York",
+        description: "Galletas 100% de harina de Almendras libre de gluten- aceite de coco- alulosa y Stevia. Pregunta por los sabores disponibles",
+        price: "$12K",
+        image: "🍪"
+      },
+      {
+        name: "Brownie Frambuesa",
+        description: "Brownie Melcochudo de harina de almendras endulzado Stevia con frambuesas cubiertas de chocolate oscuro y blanco",
+        price: "$12.5K",
+        image: "🍫",
+        tags: ["recomendado"]
+      },
+      {
+        name: "Postre Cuchareable",
+        description: "Postre hecho de harina de almendras, harina de arroz, ghee (mantequilla clarificada), leche de almendras y stevia. Sabores: vainilla Alfajor o Torta Zanahoria",
+        price: "$17K",
+        image: "🍮"
+      },
+      {
+        name: "Brownie Melcochudo",
+        description: "Brownie de harina de Avena cubierto de chocolate oscuro relleno de arequipe sin azúcar o relleno de caramelo salado- cubierto de chocolate blanco",
+        price: "$12.5K",
+        image: "🍫"
+      },
+      {
+        name: "Trufas Melcochudas",
+        description: "Trufas melcochudas de harina de Avena cubierto de chocolate oscuro o chocolate blanco sin azúcar relleno de arequipe sin azúcar. 1 unidad",
+        price: "$4.5K",
+        image: "🍫"
+      },
+      {
+        name: "Alfajor Cubierto",
+        description: "Irresistibles galletas rellenas de dulce de leche sin azúcar y cubiertos de chocolate oscuro o chocolate blanco vegano de avena",
+        price: "$12K",
+        image: "🍪"
+      },
+      {
+        name: "Croissant Masa Madre",
+        description: "Croissant de masa madre Sabores: Avellanas - Almendras - Chocoalmendras - Pistacho - Arándanos - Ny Cheesecake",
+        price: "$9K",
+        image: "🥐"
+      },
+      {
+        name: "Helado Soft (Suave)",
+        description: "Helado completamente suave y lleno de mucho sabor, base de yogurt griego. Pregunta por el sabor del día",
+        price: "Desde $7K*",
+        image: "🍦",
+        note: "Pregunta por el sabor del día"
+      }
+    ],
+    postresFinDeSemana: [
+      {
+        name: "Milhoja de Arequipe sin Azúcar",
+        description: "Milhoja en hojaldre crujiente con harina de avena, crema pastelera y arequipe sin azúcar. Contiene Lácteos",
+        price: "$14K",
+        image: "🥧",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Tartaleta de Cacao y Frutos del Bosque",
+        description: "Tartaleta de cacao amargo y mermelada de frutos rojos (fresa, arándanos y frambuesas) sin azúcar",
+        price: "$14K",
+        image: "🫐",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Torta de Zanahoria",
+        description: "Torta esponjosa en harina de arroz, zanahoria rayada, almendras fileteadas, con frosting de queso crema bajo grasa, sin azúcar",
+        price: "$19K",
+        image: "🥕",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Tortas en Harina de Almendras",
+        description: "Tortas hechas 100% de Harina de Almendras- aceite de coco- cacao sin azúcar y arequipe sin azúcar- endulzadas con stevia. Sabores disponibles : Avellanas - Chocolate - Galleta y Arequipe. *Pregunta por disponibilidad",
+        price: "$14K",
+        image: "🍰",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Tartaleta de Pie de Limón",
+        description: "Tartaleta limón y crema pastelera sin azúcar. Contiene Lácteos",
+        price: "$15K",
+        image: "🍋",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Torta Vasca (Queso)",
+        description: "Torta esponjosa queso crema bajo en grasa, huevo, almidón de maíz y stevia",
+        price: "$13.5K",
+        image: "🍰",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      },
+      {
+        name: "Milhoja de Frutos Rojos sin Azúcar",
+        description: "Milhoja en hojaldre crujiente con harina de avena, crema pastelera y mermelada de frutos rojos (fresa y arándanos) sin azúcar. Contiene Lácteos",
+        price: "$16K",
+        image: "🍓",
+        note: "Solo disponibles viernes-sábado y Domingo"
+      }
+    ],
+    bebidasSweet: [
+      {
+        name: "Malteada Vegana",
+        description: "Bebida cremosa con base de helado en leche de coco (bodai), leche de almendras, hielo y stevia. Sabores: Chocoavellanas-pistacho- frutos del bosque o coco",
+        price: "$20K",
+        image: "🥤",
+        tags: ["vegano"]
+      },
+      {
+        name: "Shake de Proteína",
+        description: "Bebida a base de proteína en polvo sin carbohidratos (whey protein), con leche a elección (entera-deslactosada-almendras), banano y arándanos. Acompañado de un barquillo relleno de mantequilla de maní y crema chantilly sin azúcar",
+        price: "$21K",
+        image: "💪"
+      },
+      {
+        name: "Affogato",
+        description: "Espresso de especialidad sobre un helado cremoso y delicioso con salsa de la casa",
+        price: "$14K",
+        image: "☕"
+      }
+    ],
+    bebidasFrias: [
+      {
+        name: "Zumos de Vegetales",
+        description: "Zumos naturales de vegetales frescos",
+        price: "$12K",
+        image: "🥬"
+      },
+      {
+        name: "Shot Fuego",
+        description: "Shot energizante natural",
+        price: "$12K",
+        image: "🌶️"
+      },
+      {
+        name: "Agua Natural 500ML",
+        description: "Agua natural purificada",
+        price: "$3K",
+        image: "💧"
+      },
+      {
+        name: "Agua Natural con Gas",
+        description: "Agua natural con gas",
+        price: "$4K",
+        image: "💧"
+      },
+      {
+        name: "Zumo de Sandía",
+        description: "Zumo natural de sandía fresca",
+        price: "$6K",
+        image: "🍉"
+      },
+      {
+        name: "Cerveza del Pub",
+        description: "Cerveza artesanal",
+        price: "$8.5K",
+        image: "🍺"
+      },
+      {
+        name: "Cockteles de la Casa",
+        description: "Moscow Mule - Gin Tonic",
+        price: "$26K",
+        image: "🍸"
+      },
+      {
+        name: "Kombucha",
+        description: "Bebida fermentada probiótica natural",
+        price: "$15K",
+        image: "🫖",
+        tags: ["vegano"]
+      },
+      {
+        name: "Soda Frutos Rojos",
+        description: "Soda natural de frutos rojos",
+        price: "$15K",
+        image: "🍓"
+      },
+      {
+        name: "Soda Frutos Amarillos",
+        description: "Soda natural de frutos amarillos",
+        price: "$15K",
+        image: "🍋"
+      },
+      {
+        name: "Soda Lyches",
+        description: "Soda natural de lyches",
+        price: "$13K",
+        image: "🥤"
+      },
+      {
+        name: "Limonada Natural",
+        description: "Limonada fresca natural",
+        price: "$9K",
+        image: "🍋"
+      }
+    ],
+    cafesFrios: [
+      {
+        name: "Americano Frío",
+        description: "Café americano frío refrescante",
+        price: "$9K",
+        image: "☕"
+      },
+      {
+        name: "Latte Frío Vainilla",
+        description: "Latte frío con esencia de vainilla",
+        price: "$10K",
+        image: "☕"
+      },
+      {
+        name: "Latte Frío Caramelo",
+        description: "Latte frío con caramelo",
+        price: "$10K",
+        image: "☕"
+      },
+      {
+        name: "Granizado de Café",
+        description: "Granizado refrescante de café",
+        price: "$12K",
+        image: "☕"
+      },
+      {
+        name: "Granizado de Mocca",
+        description: "Granizado de café con chocolate",
+        price: "$13K",
+        image: "☕"
+      },
+      {
+        name: "Frapuchino Vainilla",
+        description: "Frapuchino cremoso con vainilla",
+        price: "$13K",
+        image: "☕"
+      },
+      {
+        name: "Frapuchino",
+        description: "Frapuchino clásico",
+        price: "$16K",
+        image: "☕"
+      },
+      {
+        name: "Latte Frío",
+        description: "Latte frío clásico",
+        price: "$16K",
+        image: "☕"
+      },
+      {
+        name: "Frapuchino Caramelo",
+        description: "Frapuchino con caramelo",
+        price: "$16K",
+        image: "☕"
+      }
+    ],
+    cafesCalientes: [
+      {
+        name: "Americano",
+        description: "Café americano de especialidad",
+        price: "$6K",
+        image: "☕"
+      },
+      {
+        name: "Latte Vainilla",
+        description: "Latte con esencia de vainilla",
+        price: "$7K",
+        image: "☕"
+      },
+      {
+        name: "Latte Caramelo",
+        description: "Latte con caramelo",
+        price: "$8K",
+        image: "☕"
+      },
+      {
+        name: "Moccachino",
+        description: "Café con chocolate cremoso",
+        price: "$8K",
+        image: "☕"
+      },
+      {
+        name: "Mocca Vainilla",
+        description: "Mocca con vainilla",
+        price: "$7K",
+        image: "☕"
+      },
+      {
+        name: "Capuchino Vainilla",
+        description: "Capuchino con vainilla",
+        price: "$8K",
+        image: "☕"
+      },
+      {
+        name: "Capuchino",
+        description: "Capuchino tradicional",
+        price: "$8K",
+        image: "☕"
+      },
+      {
+        name: "Latte",
+        description: "Latte cremoso clásico",
+        price: "$8K",
+        image: "☕"
+      },
+      {
+        name: "Capuchino Caramelo",
+        description: "Capuchino con caramelo",
+        price: "$9K",
+        image: "☕"
+      },
+      {
+        name: "Espresso",
+        description: "Espresso puro de especialidad",
+        price: "$4K",
+        image: "☕"
+      },
+      {
+        name: "Espresso Doble",
+        description: "Doble espresso concentrado",
+        price: "$5K",
+        image: "☕"
+      }
+    ],
+    otrasBebidasFrias: [
+      {
+        name: "Milo Frío",
+        description: "Milo frío refrescante",
+        price: "$10K",
+        image: "🥛"
+      },
+      {
+        name: "Té Buddi Blue",
+        description: "Té especial Buddi Blue frío",
+        price: "$10K",
+        image: "🍵"
+      },
+      {
+        name: "Té Chai Frío",
+        description: "Té chai refrescante",
+        price: "$10K",
+        image: "🍵"
+      },
+      {
+        name: "Avena Cubana",
+        description: "Avena cubana tradicional",
+        price: "$12K",
+        image: "🥛"
+      },
+      {
+        name: "Soda Adapta-Gut",
+        description: "Soda funcional Adapta-Gut",
+        price: "$12K",
+        image: "🥤"
+      },
+      {
+        name: "Té Adapta Gut",
+        description: "Té funcional Adapta Gut",
+        price: "$15K",
+        image: "🍵"
+      },
+      {
+        name: "Té Matcha Frío",
+        description: "Té matcha refrescante",
+        price: "$15K",
+        image: "🍵"
+      },
+      {
+        name: "Soda Limón Blue",
+        description: "Soda de limón con toque azul",
+        price: "$15K",
+        image: "🍋"
+      }
+    ],
+    otrasBebidasCalientes: [
+      {
+        name: "Milo",
+        description: "Milo caliente tradicional",
+        price: "$9K",
+        image: "🥛"
+      },
+      {
+        name: "Té Pink-Buddi-AdaptaGut",
+        description: "Té de hierbas especiales",
+        price: "$9.5K",
+        image: "🍵"
+      },
+      {
+        name: "Té Matcha",
+        description: "Té matcha auténtico caliente",
+        price: "$9K",
+        image: "🍵"
+      },
+      {
+        name: "Infusión Primavera",
+        description: "Infusión de temporada primavera",
+        price: "$9K",
+        image: "🍵"
+      },
+      {
+        name: "Infusión Invierno",
+        description: "Infusión de temporada invierno",
+        price: "$6K",
+        image: "🍵"
+      },
+      {
+        name: "Infusión Otoño",
+        description: "Infusión de temporada otoño",
+        price: "$6K",
+        image: "🍵"
+      },
+      {
+        name: "Té Chagaccino",
+        description: "Té especial Chagaccino",
+        price: "$6K",
+        image: "🍵"
+      },
+      {
+        name: "Té Chai",
+        description: "Té chai tradicional caliente",
+        price: "$6K",
+        image: "🍵"
+      },
+      {
+        name: "Infusión Verano",
+        description: "Infusión de temporada verano",
+        price: "$5K",
+        image: "🍵"
+      },
+      {
+        name: "Cacao 100% en Agua",
+        description: "Cacao puro artesanal en agua",
+        price: "$6K",
+        image: "🍫"
+      },
+      {
+        name: "Cacao en Leche",
+        description: "Cacao cremoso en leche",
+        price: "$5K",
+        image: "🍫"
+      },
+      {
+        name: "Té Verde/Cúrcuma",
+        description: "Té verde con cúrcuma",
+        price: "$5K",
+        image: "🍵"
+      },
+      {
+        name: "Té Jengibre/Moringa",
+        description: "Té de jengibre con moringa",
+        price: "$5K",
+        image: "🍵"
+      }
+    ]
+  };
+
+  const additionsData = {
+    desayunosAdiciones: [
+      { name: "Huevos (2 UND)", price: "$3K" },
+      { name: "Queso tajado o rayado", price: "$4.5K" },
+      { name: "Chorizo de pollo o cerdo", price: "$7K" },
+      { name: "Vaso de leche (entera o deslactosada)", price: "$4K" },
+      { name: "Vaso de leche almendra", price: "$4K" },
+      { name: "Aguacate", price: "$2K" },
+      { name: "Porción de fruta", price: "$4K" },
+      { name: "Arepa", price: "$5.5K" },
+      { name: "Tortillas de plátano-coliflor o choclo", price: "$4K" }
+    ],
+    platosFuertesAdiciones: [
+      { name: "Queso tajado o rayado", price: "$2K" },
+      { name: "Nachos Almendras", price: "$3K" },
+      { name: "Chorizo de pollo o cerdo", price: "$7K" },
+      { name: "Papas a la francesa", price: "$7K" },
+      { name: "Champiñones", price: "$7K" },
+      { name: "Aguacate", price: "$5K" },
+      { name: "Piña caramelizada", price: "$2.5K" },
+      { name: "Proteína adicional menú especial carne o pollo", price: "$8K" },
+      { name: "Proteína adicional menú especial pescado", price: "$10K" },
+      { name: "Proteína adicional", price: "$8K" },
+      { name: "Tortillas de plátano-Choclo o coliflor", price: "$4K" }
+    ],
+    postresAdiciones: [
+      { name: "Syrup de canela o de chocolate", price: "$3K" },
+      { name: "Topping adicional", price: "$2K" }
+    ]
+  };
+
+  const categories = {
+    desayunosSalados: "Desayunos Salados",
+    desayunosDulces: "Desayunos Dulces",
+    bowls: "Bowls",
+    menuInfantil: "Menú Infantil",
+    menuEspecialDiario: "Menú Especial Diario",
+    platosFuertes: "Platos Fuertes",
+    snacksSalados: "Snacks Salados",
+    snacksDulces: "Snacks Dulces",
+    postresFinDeSemana: "Postres Fin de Semana",
+    bebidasSweet: "Bebidas Sweet",
+    bebidasFrias: "Bebidas Frías",
+    cafesFrios: "Café de Especialidad Frías",
+    cafesCalientes: "Café de Especialidad Calientes",
+    otrasBebidasFrias: "Otras Bebidas Frías",
+    otrasBebidasCalientes: "Otras Bebidas Calientes"
+  };
+
+  const filteredItems = menuData[activeCategory]?.filter(item =>
+    item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.description.toLowerCase().includes(searchTerm.toLowerCase())
+  ) || [];
+
+  const getTagIcon = (tag) => {
+    switch(tag) {
+      case 'recomendado': return <Heart className="w-4 h-4 text-sweet-pink" />;
+      case 'nuevo': return <Zap className="w-4 h-4 text-fresh-green" />;
+      case 'vegano': return <Leaf className="w-4 h-4 text-fresh-green" />;
+      default: return null;
+    }
+  };
+
+  const getTagColor = (tag) => {
+    switch(tag) {
+      case 'recomendado': return 'bg-sweet-pink/10 text-sweet-pink border-sweet-pink/20';
+      case 'nuevo': return 'bg-fresh-green/10 text-fresh-green border-fresh-green/20';
+      case 'vegano': return 'bg-fresh-green/10 text-fresh-green border-fresh-green/20';
+      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+    }
+  };
+
+  const getAdditionsForCategory = (category) => {
+    if (['desayunosSalados', 'desayunosDulces', 'bowls'].includes(category)) {
+      return additionsData.desayunosAdiciones;
+    }
+    if (['platosFuertes', 'menuEspecialDiario'].includes(category)) {
+      return additionsData.platosFuertesAdiciones;
+    }
+    if (['postresFinDeSemana', 'snacksDulces'].includes(category)) {
+      return additionsData.postresAdiciones;
+    }
+    return [];
+  };
+
+  return (
+    <div className="min-h-screen bg-soft-beige">
+      {/* Header */}
+      <header className="bg-white text-warm-brown shadow-lg border-b-2 border-soft-beige">
+        <div className="container mx-auto px-4 py-8">
+          <div className="text-center">
+            <div className="flex justify-center items-center mb-4">
+              <Heart className="w-12 h-12 mr-3 text-sweet-pink" />
+              <h1 className="text-5xl font-bold text-warm-brown">
+                Sweet&Fit
+              </h1>
+              <Leaf className="w-12 h-12 ml-3 text-fresh-green" />
+            </div>
+            <p className="text-xl text-warm-brown mb-2">@sweetandfitlifemarket</p>
+            <p className="text-lg text-warm-brown/70 mb-6">Comida saludable que alimenta tu cuerpo y alma</p>
+            
+            {/* Search Bar */}
+            <div className="max-w-md mx-auto relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-warm-brown/50 w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Buscar platos saludables..."
+                className="w-full pl-10 pr-4 py-3 rounded-full text-warm-brown border-2 border-soft-beige focus:outline-none focus:border-sweet-pink transition-all duration-300"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white shadow-lg border-b-2 border-soft-beige">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-center flex-wrap gap-1 py-4">
+            {Object.entries(categories).map(([key, label]) => (
+              <button
+                key={key}
+                onClick={() => setActiveCategory(key)}
+                className={`px-2 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 text-xs md:text-sm ${
+                  activeCategory === key
+                    ? 'bg-sweet-pink text-white shadow-lg'
+                    : 'bg-soft-beige text-warm-brown hover:bg-sweet-pink/10'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Menu Items */}
+      <main className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-warm-brown mb-4">
+            {categories[activeCategory]}
+          </h2>
+          <div className="w-24 h-1 bg-sweet-pink mx-auto rounded-full"></div>
+          <p className="text-warm-brown/70 mt-4 text-lg">Ingredientes frescos, preparaciones saludables</p>
+          
+          {activeCategory === 'postresFinDeSemana' && (
+            <div className="mt-4 p-4 bg-sweet-pink/10 border border-sweet-pink/20 rounded-lg">
+              <p className="text-sweet-pink font-semibold">📅 Solo disponibles viernes-sábado y Domingo</p>
+            </div>
+          )}
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredItems.map((item, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl shadow-lg overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl group border border-soft-beige"
+            >
+              <div className="relative">
+                <div className="h-48 bg-light-cream flex items-center justify-center">
+                  <span className="text-6xl transform group-hover:scale-110 transition-transform duration-300">
+                    {item.image}
+                  </span>
+                </div>
+                
+                {/* Tags */}
+                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                  {item.tags && item.tags.map((tag, tagIndex) => (
+                    <div key={tagIndex} className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border ${getTagColor(tag)}`}>
+                      {getTagIcon(tag)}
+                      <span className="capitalize">{tag}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-xl font-bold text-warm-brown group-hover:text-sweet-pink transition-colors duration-300 flex-1 mr-3">
+                    {item.name}
+                  </h3>
+                  <span className="text-2xl font-bold text-warm-brown bg-soft-beige px-3 py-1 rounded-full whitespace-nowrap">
+                    {item.price}
+                  </span>
+                </div>
+                <p className="text-warm-brown/70 leading-relaxed text-sm mb-3">
+                  {item.description}
+                </p>
+                {item.note && (
+                  <p className="text-sweet-pink text-xs italic font-medium">
+                    ℹ️ {item.note}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {filteredItems.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-2xl text-warm-brown/70">No se encontraron platos que coincidan con tu búsqueda</p>
+            <p className="text-warm-brown/50 mt-2">¡Prueba con otros términos!</p>
+          </div>
+        )}
+
+        {/* Additions Section */}
+        {getAdditionsForCategory(activeCategory).length > 0 && (
+          <div className="mt-16">
+            <button
+              onClick={() => setShowAdditions(!showAdditions)}
+              className="flex items-center justify-center mx-auto bg-sweet-pink text-white px-6 py-3 rounded-full font-semibold hover:bg-sweet-pink/90 transition-colors duration-300"
+            >
+              <Plus className={`w-5 h-5 mr-2 transform transition-transform duration-300 ${showAdditions ? 'rotate-45' : ''}`} />
+              Ver Adiciones
+            </button>
+            
+            {showAdditions && (
+              <div className="mt-8 bg-white rounded-2xl shadow-lg p-6 border border-soft-beige">
+                <h3 className="text-2xl font-bold text-warm-brown mb-6 text-center">Adiciones</h3>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getAdditionsForCategory(activeCategory).map((addition, index) => (
+                    <div key={index} className="flex justify-between items-center p-3 bg-light-cream rounded-lg border border-soft-beige">
+                      <span className="text-warm-brown font-medium">{addition.name}</span>
+                      <span className="text-warm-brown font-bold">{addition.price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      {/* Special Notes Section */}
+      <section className="bg-light-cream py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8 text-center">
+            <div className="bg-white rounded-2xl p-6 shadow-lg">
+              <h4 className="text-xl font-bold text-warm-brown mb-4">⚠️ Nota Importante</h4>
+              <p className="text-warm-brown/70 text-sm">
+                Déjanos saber al momento de tu orden si presentas alguna condición o intolerancia alimenticia.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-6 shadow-lg">
+              <h4 className="text-xl font-bold text-warm-brown mb-4">💰 Precios</h4>
+              <p className="text-warm-brown/70 text-sm">
+                Los valores en el menú están en miles de pesos colombianos (ej: 25K = $25.000)
+              </p>
+              <p className="text-warm-brown/70 text-xs mt-2">
+                *Las bebidas en leche de almendras tendrán un costo adicional de $2K
+              </p>
+            </div>
+          </div>
+          
+          <div className="text-center mt-8">
+            <h3 className="text-3xl font-bold text-warm-brown mb-6">Símbolos del Menú</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-white rounded-2xl p-6 shadow-lg">
+                <Heart className="w-12 h-12 text-sweet-pink mx-auto mb-4" />
+                <h4 className="text-lg font-bold text-warm-brown mb-2">Plato Recomendado de la Casa</h4>
+                <p className="text-warm-brown/70">Nuestras especialidades más populares</p>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-lg">
+                <Zap className="w-12 h-12 text-fresh-green mx-auto mb-4" />
+                <h4 className="text-lg font-bold text-warm-brown mb-2">Plato Nuevo de la Casa</h4>
+                <p className="text-warm-brown/70">Las últimas creaciones de nuestros chefs</p>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-lg">
+                <Leaf className="w-12 h-12 text-fresh-green mx-auto mb-4" />
+                <h4 className="text-lg font-bold text-warm-brown mb-2">Plato Vegano</h4>
+                <p className="text-warm-brown/70">Sin ingredientes de origen animal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-warm-brown text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Sweet&Fit</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-center md:justify-start">
+                  <Instagram className="w-5 h-5 mr-3 text-gray-300" />
+                  <span>@sweetandfitlifemarket</span>
+                </div>
+                <div className="flex items-center justify-center md:justify-start">
+                  <MapPin className="w-5 h-5 mr-3 text-gray-300" />
+                  <span>Bogotá, Colombia</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Horarios</h3>
+              <div className="space-y-2">
+                <div className="flex items-center justify-center md:justify-start">
+                  <Clock className="w-5 h-5 mr-3 text-gray-300" />
+                  <div className="text-left">
+                    <div>Lunes a Viernes: 10am - 6:30pm</div>
+                    <div>Sábado, Domingo y Festivos: 9am - 6:30pm</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Recuerda que...</h3>
+              <p className="text-white font-bold text-xl">
+                ¡Sonreír es Gratis!
+              </p>
+              <p className="text-gray-300 text-sm mt-2">
+                Gracias por tu visita y tu tiempo! 💕
+              </p>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-600 mt-8 pt-8 text-center">
+            <p className="text-gray-300">
+              © 2025 Sweet&Fit Life Market. Todos los derechos reservados.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default SweetFitMenu;
